@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Html corrse by NOoR Alhani</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 20px;
+            color: #333;
+        }
+
+        h1, h2 {
+            color: #4CAF50;
+        }
+
+        p {
+            font-size: 16px;
+            color: #555;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .code-container {
+            background-color: #333;
+            color: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            overflow-x: auto;
+        }
+
+        pre {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .copy-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .copy-btn:hover {
+            background-color: #45a049;
+        }
+
+        .btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+
+        .btn:hover {
+            background-color: #45a049;
+        }
+
+        .btn-danger {
+            background-color: #f44336;
+        }
+
+        .btn-danger:hover {
+            background-color: #d32f2f;
+        }
+
+        .highlight {
+            background-color: yellow;
+        }
+
+        .bg-red {
+            background-color: red;
+            color: white;
+            padding: 10px;
+        }
+
+        .inline-block {
+            display: inline-block;
+            margin: 5px;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .float-left {
+            float: left;
+        }
+
+        .float-right {
+            float: right;
+        }
+
+        .clearfix::after {
+            content: "";
+            clear: both;
+            display: table;
+        }
+
+        .border {
+            border: 2px solid #ccc;
+            padding: 10px;
+        }
+
+        .rounded {
+            border-radius: 10px;
+        }
+
+        .shadow {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Additional CSS for more interactions and style */
+        .gradient-background {
+            background: linear-gradient(to right, #ff7e5f, #feb47b);
+        }
+
+        .flip-card {
+            width: 200px;
+            height: 300px;
+            perspective: 1000px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+        }
+
+        .flip-card-front {
+            background-color: #bbb;
+            color: black;
+        }
+
+        .flip-card-back {
+            background-color: #111;
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        .fixed-nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: #333;
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+        }
+
+        .pulse-btn {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .responsive-img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .hidden-element {
+            display: none;
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 120px;
+            background-color: #555;
+            color: #fff;
+            text-align: center;
+            border-radius: 5px;
+            padding: 5px 0;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%; /* Position above the text */
+            left: 50%;
+            margin-left: -60px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .responsive-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .responsive-layout {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .responsive-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .sticky-footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .overflow-auto {
+            overflow: auto;
+            max-height: 200px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            background-color: #f3f3f3;
+        }
+
+        .progress-bar-filled {
+            height: 20px;
+            background-color: #4CAF50;
+            width: 70%;
+        }
+
+        .media-query-example {
+            color: blue;
+        }
+
+        @media (max-width: 600px) {
+            .media-query-example {
+                color: red;
+            }
+        }
+
+        .hover-effect:hover {
+            background-color: #ddd;
+            color: #000;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            background-color: red;
+            color: white;
+            border-radius: 50%;
+        }
+
+        .card {
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .card-body {
+            margin-top: 10px;
+        }
+
+        .input-error {
+            border: 1px solid red;
+        }
+
+        .input-success {
+            border: 1px solid green;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #ddd;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Html corrse by NOoR Alhani</h1>
+
+        <h2>1. الهيكل الأساسي</h2>
+        <p>فيما يلي الهيكل الأساسي لأي صفحة HTML. يجب أن تبدأ كل صفحة HTML بهذا الكود الأساسي:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('basic-structure')">نسخ الكود</button>
+            <pre id="basic-structure">
+&lt;!DOCTYPE html&gt;
+&lt;html lang="ar"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;عنوان الصفحة&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;!-- المحتوى هنا --&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>&lt;!DOCTYPE html&gt;</code>: يحدد نوع المستند وإصدار HTML.</li>
+            <li><code>&lt;html lang="ar"&gt;</code>: عنصر الجذر للمستند HTML. السمة <code>lang="ar"</code> تحدد لغة المستند.</li>
+            <li><code>&lt;head&gt;</code>: يحتوي على معلومات تعريفية عن المستند مثل العنوان والميتا تاغات.</li>
+            <li><code>&lt;meta charset="UTF-8"&gt;</code>: يحدد ترميز النص للمستند.</li>
+            <li><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code>: يجعل المستند متجاوبًا مع الأجهزة المختلفة.</li>
+            <li><code>&lt;title&gt;</code>: يحدد عنوان الصفحة الذي يظهر في علامة التبويب في المتصفح.</li>
+            <li><code>&lt;body&gt;</code>: يحتوي على محتوى المستند الذي يظهر في المتصفح.</li>
+        </ul>
+
+        <h2>2. إضافة الروابط (Links)</h2>
+        <p>يمكنك إضافة الروابط إلى صفحات الويب باستخدام وسم <code>&lt;a&gt;</code>:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('link-code')">نسخ الكود</button>
+            <pre id="link-code">
+&lt;a href="https://www.example.com"&gt;اضغط هنا للذهاب إلى الموقع&lt;/a&gt;
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>&lt;a href="https://www.example.com"&gt;</code>: يحدد رابطًا تشعبيًا إلى الموقع <code>https://www.example.com</code>.</li>
+            <li><code>اضغط هنا للذهاب إلى الموقع</code>: نص الرابط الذي يظهر للمستخدم.</li>
+        </ul>
+
+        <h2>3. إضافة الصور (Images)</h2>
+        <p>يمكنك إضافة صور إلى صفحة HTML باستخدام وسم <code>&lt;img&gt;</code>:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('image-code')">نسخ الكود</button>
+            <pre id="image-code">
+&lt;img src="image.jpg" alt="وصف الصورة" /&gt;
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>&lt;img src="image.jpg" alt="وصف الصورة" /&gt;</code>: يحدد صورة بمسار <code>image.jpg</code> ونص بديل <code>وصف الصورة</code> يظهر إذا لم تتمكن من تحميل الصورة.</li>
+        </ul>
+
+        <h2>4. إضافة الأزرار (Buttons)</h2>
+        <p>الأزرار تستخدم لتفعيل الأحداث على الصفحة. يمكنك إنشاء زر باستخدام وسم <code>&lt;button&gt;</code>:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('button-code')">نسخ الكود</button>
+            <pre id="button-code">
+&lt;button class="btn"&gt;اضغط هنا&lt;/button&gt;
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>&lt;button class="btn"&gt;</code>: يحدد زرًا بفئة CSS <code>btn</code>.</li>
+            <li><code>اضغط هنا</code>: نص الزر الذي يظهر للمستخدم.</li>
+        </ul>
+
+        <h2>5. إضافة الجداول (Tables)</h2>
+        <p>الجداول تستخدم لعرض البيانات في صفوف وأعمدة:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('table-example')">نسخ الكود</button>
+            <pre id="table-example">
+&lt;table border="1"&gt;
+  &lt;tr&gt;
+    &lt;th&gt;العنوان 1&lt;/th&gt;
+    &lt;th&gt;العنوان 2&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;بيانات 1&lt;/td&gt;
+    &lt;td&gt;بيانات 2&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>&lt;table border="1"&gt;</code>: يحدد جدولًا بحدود سمك 1 بكسل.</li>
+            <li><code>&lt;tr&gt;</code>: يحدد صفًا في الجدول.</li>
+            <li><code>&lt;th&gt;</code>: يحدد خلية عنوان في الجدول.</li>
+            <li><code>&lt;td&gt;</code>: يحدد خلية بيانات في الجدول.</li>
+        </ul>
+
+        <h2>6. إضافة التعليقات (Comments)</h2>
+        <p>يمكنك إضافة تعليقات داخل HTML لتوضيح الكود:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('comments-example')">نسخ الكود</button>
+            <pre id="comments-example">
+&lt;!-- هذا تعليق داخل HTML --&gt;
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>&lt;!-- هذا تعليق داخل HTML --&gt;</code>: يحدد تعليقًا داخل HTML. التعليقات لا تظهر في المتصفح وتستخدم لتوضيح الكود.</li>
+        </ul>
+
+        <h2>7. إضافة الحقول (Inputs)</h2>
+        <p>يمكنك إضافة حقول للمستخدمين مثل الحقول النصية والأزرار باستخدام وسم <code>&lt;input&gt;</code>:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('input-example')">نسخ الكود</button>
+            <pre id="input-example">
+&lt;input type="text" placeholder="أدخل نص هنا"&gt;
+&lt;input type="submit" value="إرسال"&gt;
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>&lt;input type="text" placeholder="أدخل نص هنا"&gt;</code>: يحدد حقل نصي يمكن للمستخدم إدخال النص فيه. السمة <code>placeholder</code> تعرض نصًا توضيحيًا داخل الحقل.</li>
+            <li><code>&lt;input type="submit" value="إرسال"&gt;</code>: يحدد زر إرسال يمكن للمستخدم النقر عليه لإرسال البيانات.</li>
+        </ul>
+
+        <h2>8. إضافة الحقول المخفية (Hidden Fields)</h2>
+        <p>يمكنك إضافة حقل مخفي باستخدام وسم <code>&lt;input type="hidden"&gt;</code>:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('hidden-field-example')">نسخ الكود</button>
+            <pre id="hidden-field-example">
+&lt;input type="hidden" name="user_id" value="12345"&gt;
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>&lt;input type="hidden" name="user_id" value="12345"&gt;</code>: يحدد حقلًا مخفيًا يحتوي على قيمة <code>12345</code> واسم <code>user_id</code>. الحقول المخفية لا تظهر للمستخدم ولكنها ترسل مع البيانات.</li>
+        </ul>
+
+        <h2>9. إنشاء النماذج (Forms)</h2>
+        <p>تستخدم النماذج لإرسال البيانات إلى الخوادم. يمكن تضمينها في وسم <code>&lt;form&gt;</code>:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('form-example')">نسخ الكود</button>
+            <pre id="form-example">
+&lt;form action="/submit" method="post"&gt;
+  &lt;label for="name"&gt;اسم المستخدم:&lt;/label&gt;
+  &lt;input type="text" id="name" name="name"&gt;
+  &lt;input type="submit" value="إرسال"&gt;
+&lt;/form&gt;
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>&lt;form action="/submit" method="post"&gt;</code>: يحدد نموذجًا يرسل البيانات إلى المسار <code>/submit</code> باستخدام طريقة <code>post</code>.</li>
+            <li><code>&lt;label for="name"&gt;اسم المستخدم:&lt;/label&gt;</code>: يحدد تسمية لحقل النص.</li>
+            <li><code>&lt;input type="text" id="name" name="name"&gt;</code>: يحدد حقل نصي لإدخال اسم المستخدم.</li>
+            <li><code>&lt;input type="submit" value="إرسال"&gt;</code>: يحدد زر إرسال لإرسال البيانات.</li>
+        </ul>
+
+        <h2>10. إضافة القوائم المنسدلة (Dropdown Lists)</h2>
+        <p>يمكنك إضافة قائمة منسدلة باستخدام وسم <code>&lt;select&gt;</code>:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('dropdown-example')">نسخ الكود</button>
+            <pre id="dropdown-example">
+&lt;select&gt;
+  &lt;option value="option1"&gt;الخيار 1&lt;/option&gt;
+  &lt;option value="option2"&gt;الخيار 2&lt;/option&gt;
+&lt;/select&gt;
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>&lt;select&gt;</code>: يحدد قائمة منسدلة.</li>
+            <li><code>&lt;option value="option1"&gt;الخيار 1&lt;/option&gt;</code>: يحدد خيارًا في القائمة المنسدلة بقيمة <code>option1</code>.</li>
+        </ul>
+
+        <h2>11. إضافة النصوص المُنسقة (Formatted Text)</h2>
+        <p>يمكنك استخدام الوسوم <code>&lt;b&gt;</code> و <code>&lt;i&gt;</code> لإضافة النصوص بالخط العريض والمائل:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('formatted-text')">نسخ الكود</button>
+            <pre id="formatted-text">
+&lt;b&gt;نص عريض&lt;/b&gt;
+&lt;i&gt;نص مائل&lt;/i&gt;
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>&lt;b&gt;نص عريض&lt;/b&gt;</code>: يحدد نصًا عريضًا.</li>
+            <li><code>&lt;i&gt;نص مائل&lt;/i&gt;</code>: يحدد نصًا مائلاً.</li>
+        </ul>
+
+        <h2>12. إضافة الحواشي السفلية (Subscript) والمُرتفعة (Superscript)</h2>
+        <p>يمكنك استخدام وسم <code>&lt;sub&gt;</code> للحواشي السفلية و <code>&lt;sup&gt;</code> للمُرتفعة:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('sub-sup')">نسخ الكود</button>
+            <pre id="sub-sup">
+&lt;sub&gt;حاشية سفلية&lt;/sub&gt;
+&lt;sup&gt;حاشية مرتفعة&lt;/sup&gt;
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>&lt;sub&gt;حاشية سفلية&lt;/sub&gt;</code>: يحدد نصًا كحاشية سفلية.</li>
+            <li><code>&lt;sup&gt;حاشية مرتفعة&lt;/sup&gt;</code>: يحدد نصًا كحاشية مرتفعة.</li>
+        </ul>
+
+        <h2>13. إضافة الفواصل (Breaks)</h2>
+        <p>يمكنك إضافة فاصل في النص باستخدام وسم <code>&lt;br&gt;</code>:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('break-example')">نسخ الكود</button>
+            <pre id="break-example">
+هذا نص طويل&lt;br&gt;
+وهذا هو السطر التالي
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>&lt;br&gt;</code>: يحدد فاصلًا في النص، مما ينتج عن سطر جديد.</li>
+        </ul>
+
+        <h2>14. إضافة الوسوم المتقدمة (Advanced Tags)</h2>
+        <p>تستخدم الوسوم مثل <code>&lt;header&gt;</code>, <code>&lt;footer&gt;</code>, <code>&lt;nav&gt;</code>, لتقسيم الصفحات:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('advanced-tags')">نسخ الكود</button>
+            <pre id="advanced-tags">
+&lt;header&gt;هذا رأس الصفحة&lt;/header&gt;
+&lt;nav&gt;قائمة الروابط&lt;/nav&gt;
+&lt;footer&gt;هذا تذييل الصفحة&lt;/footer&gt;
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>&lt;header&gt;</code>: يحدد رأس الصفحة.</li>
+            <li><code>&lt;nav&gt;</code>: يحدد قائمة الروابط.</li>
+            <li><code>&lt;footer&gt;</code>: يحدد تذييل الصفحة.</li>
+        </ul>
+
+        <h2>15. إضافة الفئات (Classes) والمعرفات (IDs)</h2>
+        <p>يمكنك إضافة الفئات باستخدام <code>class</code> والمعرفات باستخدام <code>id</code>:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('class-id-example')">نسخ الكود</button>
+            <pre id="class-id-example">
+&lt;div class="class-example"&gt;محتوى باستخدام class&lt;/div&gt;
+&lt;div id="id-example"&gt;محتوى باستخدام id&lt;/div&gt;
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>&lt;div class="class-example"&gt;</code>: يحدد عنصرًا بفئة <code>class-example</code>.</li>
+            <li><code>&lt;div id="id-example"&gt;</code>: يحدد عنصرًا بمعرف <code>id-example</code>.</li>
+        </ul>
+
+        <h2>16. إضافة النصوص على شكل قوائم (Lists)</h2>
+        <p>يمكنك إضافة قوائم باستخدام الوسوم <code>&lt;ul&gt;</code> (قائمة غير مرتبة) و <code>&lt;ol&gt;</code> (قائمة مرتبة):</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('list-example')">نسخ الكود</button>
+            <pre id="list-example">
+&lt;ul&gt;
+  &lt;li&gt;عنصر 1&lt;/li&gt;
+  &lt;li&gt;عنصر 2&lt;/li&gt;
+&lt;/ul&gt;
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>&lt;ul&gt;</code>: يحدد قائمة غير مرتبة.</li>
+            <li><code>&lt;li&gt;</code>: يحدد عنصرًا في القائمة.</li>
+        </ul>
+
+        <h2>17. إضافة العناصر المخفية (Hidden Elements)</h2>
+        <p>يمكنك إخفاء العناصر باستخدام السمة <code>hidden</code>:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('hidden-element')">نسخ الكود</button>
+            <pre id="hidden-element">
+&lt;div hidden&gt;هذا العنصر مخفي&lt;/div&gt;
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>&lt;div hidden&gt;</code>: يحدد عنصرًا مخفيًا لا يظهر في المتصفح.</li>
+        </ul>
+
+        <h2>18. إضافة العناصر التفاعلية (Interactive Elements)</h2>
+        <p>يمكنك إضافة عناصر تفاعلية مثل النوافذ المنبثقة باستخدام وسم <code>&lt;details&gt;</code>:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('interactive-element')">نسخ الكود</button>
+            <pre id="interactive-element">
+&lt;details&gt;
+  &lt;summary&gt;انقر هنا للمزيد من المعلومات&lt;/summary&gt;
+  هذا هو المحتوى المنبثق.
+&lt;/details&gt;
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>&lt;details&gt;</code>: يحدد عنصرًا تفاعليًا يمكن فتحه وإغلاقه.</li>
+            <li><code>&lt;summary&gt;</code>: يحدد عنوانًا للعنصر التفاعلي.</li>
+        </ul>
+
+        <h2>19. إضافة التنسيق المتقدم باستخدام CSS</h2>
+        <p>يمكنك تخصيص التنسيق باستخدام CSS لجعل الصفحة تبدو بشكل أفضل.</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('css-example')">نسخ الكود</button>
+            <pre id="css-example">
+body {
+  background-color: #f4f4f4;
+  font-family: Arial, sans-serif;
+}
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>body { background-color: #f4f4f4; font-family: Arial, sans-serif; }</code>: يحدد تنسيقًا لعنصر <code>body</code> بخلفية لون <code>#f4f4f4</code> وخط <code>Arial, sans-serif</code>.</li>
+        </ul>
+
+        <h2>20. إضافة الملفات عبر الإنترنت (External Files)</h2>
+        <p>يمكنك ربط ملف CSS أو JavaScript خارجي باستخدام وسم <code>&lt;link&gt;</code> أو <code>&lt;script&gt;</code>:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('external-files')">نسخ الكود</button>
+            <pre id="external-files">
+&lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;script src="script.js"&gt;&lt;/script&gt;
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>&lt;link rel="stylesheet" href="styles.css"&gt;</code>: يربط ملف CSS خارجي بالمستند.</li>
+            <li><code>&lt;script src="script.js"&gt;&lt;/script&gt;</code>: يربط ملف JavaScript خارجي بالمستند.</li>
+        </ul>
+
+        <!-- 30 New Sections Added -->
+        <!-- Start from here for sections 21 to 50 -->
+
+        <h2>21. إضافة تأثيرات التمرير (Scroll Effects)</h2>
+        <p>يمكنك إضافة تأثيرات عند التمرير باستخدام JavaScript:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('scroll-effects')">نسخ الكود</button>
+            <pre id="scroll-effects">
+window.onscroll = function() {
+  if (document.documentElement.scrollTop > 100) {
+    document.getElementById("header").style.backgroundColor = "#333";
+  } else {
+    document.getElementById("header").style.backgroundColor = "transparent";
+  }
+};
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>window.onscroll = function() { ... }</code>: يحدد دالة تنفذ عند التمرير.</li>
+            <li><code>document.documentElement.scrollTop</code>: يحدد موضع التمرير الرأسي للمستند.</li>
+            <li><code>document.getElementById("header").style.backgroundColor</code>: يغير لون خلفية عنصر بمعرف <code>header</code>.</li>
+        </ul>
+
+        <h2>22. تأثيرات الإنتقال (Transition Effects)</h2>
+        <p>تسمح تأثيرات الانتقال بتحسين التفاعلات:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('transition-effect')">نسخ الكود</button>
+            <pre id="transition-effect">
+button {
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #45a049;
+}
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>button { transition: background-color 0.3s ease; }</code>: يحدد تأثير انتقال للزر لتغيير لون الخلفية على مدى 0.3 ثانية.</li>
+            <li><code>button:hover { background-color: #45a049; }</code>: يغير لون الخلفية عند المرور بالمؤشر على الزر.</li>
+        </ul>
+
+        <h2>23. إضافة تأثيرات التدرج (Gradient Effects)</h2>
+        <p>يمكنك استخدام التدرج كخلفية باستخدام CSS:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('gradient-effect')">نسخ الكود</button>
+            <pre id="gradient-effect">
+background: linear-gradient(to right, red, yellow);
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>background: linear-gradient(to right, red, yellow);</code>: يحدد خلفية تدرجية من اللون الأحمر إلى الأصفر.</li>
+        </ul>
+
+        <h2>24. إنشاء تخطيط مرن (Flexbox Layout)</h2>
+        <p>يمكنك استخدام flexbox لإنشاء تخطيطات مرنة:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('flexbox-layout')">نسخ الكود</button>
+            <pre id="flexbox-layout">
+.container {
+  display: flex;
+  justify-content: space-between;
+}
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>.container { display: flex; justify-content: space-between; }</code>: يحدد حاوية مرنة توزع العناصر بشكل متساوٍ بينها.</li>
+        </ul>
+
+        <h2>25. استخدام الشبكة (CSS Grid)</h2>
+        <p>تعتبر CSS Grid طريقة رائعة لإنشاء تخطيطات معقدة:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('grid-layout')">نسخ الكود</button>
+            <pre id="grid-layout">
+.container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>.container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }</code>: يحدد حاوية شبكية بثلاثة أعمدة متساوية العرض وفجوة 10 بكسل بين العناصر.</li>
+        </ul>
+
+        <h2>26. النصوص المتحركة (Animated Text)</h2>
+        <p>يمكنك إضافة نص متحرك باستخدام CSS:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('animated-text')">نسخ الكود</button>
+            <pre id="animated-text">
+@keyframes moveText {
+  from { transform: translateX(0); }
+  to { transform: translateX(100px); }
+}
+
+.text {
+  animation: moveText 2s infinite;
+}
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>@keyframes moveText { from { transform: translateX(0); } to { transform: translateX(100px); } }</code>: يحدد تأثير حركة للنص يتحرك من اليسار إلى اليمين.</li>
+            <li><code>.text { animation: moveText 2s infinite; }</code>: يطبق تأثير الحركة على النص لمدة 2 ثانية بشكل متكرر.</li>
+        </ul>
+
+        <h2>27. استخدام تأثيرات الظل (Shadow Effects)</h2>
+        <p>تسمح CSS بإضافة تأثيرات الظل على النصوص والعناصر:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('shadow-effects')">نسخ الكود</button>
+            <pre id="shadow-effects">
+h1 {
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>h1 { text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); }</code>: يحدد ظلًا للنص بأبعاد 2 بكسل للأفقي و2 بكسل للرأسي و4 بكسل للانتشار بلون رمادي شفاف.</li>
+        </ul>
+
+        <h2>28. إنشاء تنسيق متجاوب (Responsive Layout)</h2>
+        <p>يمكنك جعل تصميمك متجاوبًا باستخدام استعلامات الوسائط (Media Queries):</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('responsive-layout')">نسخ الكود</button>
+            <pre id="responsive-layout">
+@media screen and (max-width: 600px) {
+  .container {
+    display: block;
+  }
+}
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>@media screen and (max-width: 600px) { .container { display: block; } }</code>: يحدد استعلام وسائط يجعل الحاوية تظهر ككتلة عندما يكون عرض الشاشة 600 بكسل أو أقل.</li>
+        </ul>
+
+        <h2>29. إضافة رسوم بيانية (Charts) باستخدام JavaScript</h2>
+        <p>يمكنك إضافة رسوم بيانية باستخدام مكتبات JavaScript مثل Chart.js:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('charts-example')">نسخ الكود</button>
+            <pre id="charts-example">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<canvas id="myChart"></canvas>
+<script>
+  var ctx = document.getElementById('myChart').getContext('2d');
+  var myChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['January', 'February', 'March', 'April'],
+      datasets: [{
+        label: 'Sales',
+        data: [12, 19, 3, 5],
+        backgroundColor: 'rgba(255, 99, 132, 0.2)',
+        borderColor: 'rgba(255, 99, 132, 1)',
+        borderWidth: 1
+      }]
+    }
+  });
+</script>
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>&lt;script src="https://cdn.jsdelivr.net/npm/chart.js"&gt;&lt;/script&gt;</code>: يربط مكتبة Chart.js.</li>
+            <li><code>&lt;canvas id="myChart"&gt;&lt;/canvas&gt;</code>: يحدد عنصر قماش لرسم الرسم البياني.</li>
+            <li><code>var ctx = document.getElementById('myChart').getContext('2d');</code>: يحصل على سياق الرسم لعنصر القماش.</li>
+            <li><code>var myChart = new Chart(ctx, { ... });</code>: ينشئ رسمًا بيانيًا جديدًا باستخدام البيانات المحددة.</li>
+        </ul>
+
+        <h2>30. إضافة الرسومات باستخدام SVG</h2>
+        <p>يمكنك إضافة رسومات باستخدام SVG:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('svg-example')">نسخ الكود</button>
+            <pre id="svg-example">
+<svg width="100" height="100">
+  <circle cx="50" cy="50" r="40" stroke="black" stroke-width="3" fill="red" />
+</svg>
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>&lt;svg width="100" height="100"&gt;</code>: يحدد عنصر SVG بعرض 100 بكسل وارتفاع 100 بكسل.</li>
+            <li><code>&lt;circle cx="50" cy="50" r="40" stroke="black" stroke-width="3" fill="red" /&gt;</code>: يحدد دائرة بمركز في النقطة (50, 50) ونصف قطر 40 بكسل وحدود سوداء بسمك 3 بكسل وملئ أحمر.</li>
+        </ul>
+
+        <h2>31. إنشاء نموذج تفاعلي (Interactive Form)</h2>
+        <p>يمكنك إنشاء نموذج تفاعلي باستخدام HTML و JavaScript:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('interactive-form')">نسخ الكود</button>
+            <pre id="interactive-form">
+<form>
+  <label for="name">الاسم:</label>
+  <input type="text" id="name" name="name">
+  <input type="submit" value="إرسال">
+</form>
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>&lt;form&gt;</code>: يحدد نموذجًا.</li>
+            <li><code>&lt;label for="name"&gt;الاسم:&lt;/label&gt;</code>: يحدد تسمية لحقل النص.</li>
+            <li><code>&lt;input type="text" id="name" name="name"&gt;</code>: يحدد حقل نصي لإدخال الاسم.</li>
+            <li><code>&lt;input type="submit" value="إرسال"&gt;</code>: يحدد زر إرسال لإرسال البيانات.</li>
+        </ul>
+
+        <h2>32. إضافة شريط التمرير (Scrollbar)</h2>
+        <p>يمكنك إضافة شريط تمرير باستخدام CSS:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('scrollbar-example')">نسخ الكود</button>
+            <pre id="scrollbar-example">
+div {
+  width: 200px;
+  height: 100px;
+  overflow: scroll;
+}
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>div { width: 200px; height: 100px; overflow: scroll; }</code>: يحدد عنصرًا بعرض 200 بكسل وارتفاع 100 بكسل ويمكن التمرير فيه.</li>
+        </ul>
+
+        <h2>33. إضافة تأثيرات الزر (Button Effects)</h2>
+        <p>يمكنك إضافة تأثيرات للزر باستخدام CSS:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('button-effects')">نسخ الكود</button>
+            <pre id="button-effects">
+button {
+  background-color: #4CAF50;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #45a049;
+}
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>button { background-color: #4CAF50; color: white; padding: 10px 20px; border: none; cursor: pointer; transition: background-color 0.3s ease; }</code>: يحدد تنسيقًا للزر بخلفية خضراء ونص أبيض وحشو وتأثير انتقال لتغيير لون الخلفية.</li>
+            <li><code>button:hover { background-color: #45a049; }</code>: يغير لون الخلفية عند المرور بالمؤشر على الزر.</li>
+        </ul>
+
+        <h2>34. إضافة الإشعارات (Notifications)</h2>
+        <p>يمكنك إضافة إشعارات باستخدام JavaScript:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('notification-example')">نسخ الكود</button>
+            <pre id="notification-example">
+alert('هذا إشعار');
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>alert('هذا إشعار');</code>: يعرض نافذة تنبيه تحتوي على النص <code>هذا إشعار</code>.</li>
+        </ul>
+
+        <h2>35. إضافة الآثار التفاعلية باستخدام JavaScript</h2>
+        <p>يمكنك إضافة تأثيرات تفاعلية باستخدام JavaScript مثل تغيير لون العناصر عند النقر:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('interactive-effects')">نسخ الكود</button>
+            <pre id="interactive-effects">
+document.getElementById("myButton").onclick = function() {
+  this.style.backgroundColor = "blue";
+}
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>document.getElementById("myButton").onclick = function() { this.style.backgroundColor = "blue"; }</code>: يحدد دالة تنفذ عند النقر على عنصر بمعرف <code>myButton</code> لتغيير لون الخلفية إلى الأزرق.</li>
+        </ul>
+
+        <h2>36. تضمين خرائط Google (Google Maps)</h2>
+        <p>يمكنك تضمين خرائط Google في موقعك:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('google-maps')">نسخ الكود</button>
+            <pre id="google-maps">
+<iframe src="https://www.google.com/maps/embed?pb=..."></iframe>
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>&lt;iframe src="https://www.google.com/maps/embed?pb=..."&gt;&lt;/iframe&gt;</code>: يحدد إطارًا لتضمين خريطة Google.</li>
+        </ul>
+
+        <h2>37. إضافة الصور المتحركة (GIFs)</h2>
+        <p>يمكنك إضافة صور متحركة بصيغة GIF:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('gif-example')">نسخ الكود</button>
+            <pre id="gif-example">
+<img src="example.gif" alt="صورة متحركة">
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>&lt;img src="example.gif" alt="صورة متحركة"&gt;</code>: يحدد صورة متحركة بمسار <code>example.gif</code> ونص بديل <code>صورة متحركة</code>.</li>
+        </ul>
+
+        <h2>38. إضافة مقاطع الفيديو (Videos)</h2>
+        <p>يمكنك إضافة مقاطع الفيديو باستخدام وسم <code>&lt;video&gt;</code>:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('video-example')">نسخ الكود</button>
+            <pre id="video-example">
+<video controls>
+  <source src="movie.mp4" type="video/mp4">
+  متصفحك لا يدعم عنصر الفيديو.
+</video>
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>&lt;video controls&gt;</code>: يحدد عنصر فيديو بأدوات التحكم.</li>
+            <li><code>&lt;source src="movie.mp4" type="video/mp4"&gt;</code>: يحدد مصدر الفيديو بمسار <code>movie.mp4</code> ونوع <code>video/mp4</code>.</li>
+            <li><code>متصفحك لا يدعم عنصر الفيديو.</code>: نص يظهر إذا لم يدعم المتصفح عنصر الفيديو.</li>
+        </ul>
+
+        <h2>39. إضافة مقاطع الصوت (Audio)</h2>
+        <p>يمكنك إضافة مقاطع الصوت باستخدام وسم <code>&lt;audio&gt;</code>:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('audio-example')">نسخ الكود</button>
+            <pre id="audio-example">
+<audio controls>
+  <source src="audio.mp3" type="audio/mp3">
+  متصفحك لا يدعم عنصر الصوت.
+</audio>
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>&lt;audio controls&gt;</code>: يحدد عنصر صوت بأدوات التحكم.</li>
+            <li><code>&lt;source src="audio.mp3" type="audio/mp3"&gt;</code>: يحدد مصدر الصوت بمسار <code>audio.mp3</code> ونوع <code>audio/mp3</code>.</li>
+            <li><code>متصفحك لا يدعم عنصر الصوت.</code>: نص يظهر إذا لم يدعم المتصفح عنصر الصوت.</li>
+        </ul>
+
+        <h2>40. إنشاء فواصل بين الأقسام (Section Dividers)</h2>
+        <p>يمكنك إضافة فواصل بين الأقسام باستخدام وسم <code>&lt;hr&gt;</code>:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('hr-example')">نسخ الكود</button>
+            <pre id="hr-example">
+<hr>
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>&lt;hr&gt;</code>: يحدد فاصلًا أفقيًا بين الأقسام.</li>
+        </ul>
+
+        <h2>41. استخدام إطار (IFrame)</h2>
+        <p>يمكنك استخدام إطار لتضمين محتوى من موقع آخر:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('iframe-example')">نسخ الكود</button>
+            <pre id="iframe-example">
+<iframe src="https://www.example.com"></iframe>
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>&lt;iframe src="https://www.example.com"&gt;&lt;/iframe&gt;</code>: يحدد إطارًا لتضمين محتوى من الموقع <code>https://www.example.com</code>.</li>
+        </ul>
+
+        <h2>42. إضافة الخلفيات المتحركة (Animated Backgrounds)</h2>
+        <p>يمكنك إضافة خلفيات متحركة باستخدام CSS:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('animated-background')">نسخ الكود</button>
+            <pre id="animated-background">
+@keyframes moveBackground {
+  from { background-position: 0 0; }
+  to { background-position: 100% 100%; }
+}
+
+body {
+  animation: moveBackground 10s linear infinite;
+}
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>@keyframes moveBackground { from { background-position: 0 0; } to { background-position: 100% 100%; } }</code>: يحدد تأثير حركة للخلفية يتحرك من الأعلى اليسار إلى الأسفل اليمين.</li>
+            <li><code>body { animation: moveBackground 10s linear infinite; }</code>: يطبق تأثير الحركة على الخلفية لمدة 10 ثوانٍ بشكل متكرر.</li>
+        </ul>
+
+        <h2>43. إضافة تأثيرات الفلاش (Flash Effects)</h2>
+        <p>يمكنك إضافة تأثيرات الفلاش باستخدام CSS:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('flash-effect')">نسخ الكود</button>
+            <pre id="flash-effect">
+@keyframes flash {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.element {
+  animation: flash 1s infinite;
+}
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>@keyframes flash { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 1; } }</code>: يحدد تأثير فلاش يتغير بين الظهور والاختفاء.</li>
+            <li><code>.element { animation: flash 1s infinite; }</code>: يطبق تأثير الفلاش على العنصر لمدة 1 ثانية بشكل متكرر.</li>
+        </ul>
+
+        <h2>44. استخدام التأثيرات الطافية (Hover Effects)</h2>
+        <p>يمكنك إضافة تأثيرات عند مرور المؤشر باستخدام CSS:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('hover-effect')">نسخ الكود</button>
+            <pre id="hover-effect">
+button:hover {
+  background-color: #ddd;
+  color: black;
+}
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>button:hover { background-color: #ddd; color: black; }</code>: يغير لون الخلفية ولون النص عند مرور المؤشر على الزر.</li>
+        </ul>
+
+        <h2>45. إضافة خطوط التمرير (Scrollbars)</h2>
+        <p>يمكنك إضافة خطوط التمرير باستخدام CSS:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('scrollbar-style')">نسخ الكود</button>
+            <pre id="scrollbar-style">
+::-webkit-scrollbar {
+  width: 12px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: darkgrey;
+}
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>::-webkit-scrollbar { width: 12px; }</code>: يحدد عرض شريط التمرير.</li>
+            <li><code>::-webkit-scrollbar-thumb { background-color: darkgrey; }</code>: يحدد لون خلفية شريط التمرير.</li>
+        </ul>
+
+        <h2>46. إضافة خط مائل (Italic Text)</h2>
+        <p>يمكنك إضافة نص مائل باستخدام وسم <code>&lt;i&gt;</code>:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('italic-text')">نسخ الكود</button>
+            <pre id="italic-text">
+&lt;i&gt;نص مائل&lt;/i&gt;
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>&lt;i&gt;نص مائل&lt;/i&gt;</code>: يحدد نصًا مائلاً.</li>
+        </ul>
+
+        <h2>47. إضافة مؤثرات التغيير (Transform Effects)</h2>
+        <p>يمكنك إضافة تأثيرات تغيير الحجم باستخدام CSS:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('transform-effect')">نسخ الكود</button>
+            <pre id="transform-effect">
+button {
+  transform: scale(1.2);
+}
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>button { transform: scale(1.2); }</code>: يحدد تأثير تغيير حجم الزر ليكون 1.2 مرة أكبر من الحجم الأصلي.</li>
+        </ul>
+
+        <h2>48. إضافة حدود العناصر (Element Borders)</h2>
+        <p>يمكنك إضافة حدود لعناصر باستخدام CSS:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('element-borders')">نسخ الكود</button>
+            <pre id="element-borders">
+div {
+  border: 2px solid black;
+}
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>div { border: 2px solid black; }</code>: يحدد حدودًا سوداء بسمك 2 بكسل لعنصر <code>div</code>.</li>
+        </ul>
+
+        <h2>49. استخدام وسائل التواصل الاجتماعي (Social Media Links)</h2>
+        <p>يمكنك إضافة روابط لوسائل التواصل الاجتماعي باستخدام HTML:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('social-media')">نسخ الكود</button>
+            <pre id="social-media">
+<a href="https://www.facebook.com">فيسبوك</a>
+<a href="https://www.twitter.com">تويتر</a>
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>&lt;a href="https://www.facebook.com"&gt;فيسبوك&lt;/a&gt;</code>: يحدد رابطًا تشعبيًا إلى فيسبوك.</li>
+            <li><code>&lt;a href="https://www.twitter.com"&gt;تويتر&lt;/a&gt;</code>: يحدد رابطًا تشعبيًا إلى تويتر.</li>
+        </ul>
+
+        <h2>50. إضافة وسائل تفاعل مع المستخدم (User Interaction)</h2>
+        <p>يمكنك إضافة وسائل تفاعل مع المستخدم مثل الأزرار والعناصر التفاعلية باستخدام HTML و JavaScript:</p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode('user-interaction')">نسخ الكود</button>
+            <pre id="user-interaction">
+<button onclick="alert('تم النقر!')">انقر هنا</button>
+            </pre>
+        </div>
+        <p>شرح الكود:</p>
+        <ul>
+            <li><code>&lt;button onclick="alert('تم النقر!')"&gt;انقر هنا&lt;/button&gt;</code>: يحدد زرًا يعرض نافذة تنبيه تحتوي على النص <code>تم النقر!</code> عند النقر عليه.</li>
+        </ul>
+
+    </div>
+
+    <script>
+        function copyCode(id) {
+            var codeElement = document.getElementById(id);
+            var code = codeElement.innerText || codeElement.textContent;
+
+            // Create a temporary textarea element to hold the code
+            var textarea = document.createElement('textarea');
+            textarea.value = code;
+            document.body.appendChild(textarea);
+
+            // Select the text in the textarea
+            textarea.select();
+            textarea.setSelectionRange(0, 99999); // For mobile devices
+
+            // Copy the text to the clipboard
+            document.execCommand('copy');
+
+            // Remove the temporary textarea element
+            document.body.removeChild(textarea);
+
+            alert('تم نسخ الكود بنجاح!');
+        }
+    </script>
+</body>
+</html>
